@@ -55,3 +55,19 @@ bash
 ```
 docker run -p 8991:8991 goserver
 ```
+
+The Twelve-Factor App is a set of 12 best practices for building software-as-a-service apps that are easy to deploy, scale, and maintain. Heroku's engineers published it around 2011, and it's still the common baseline for cloud and container apps.
+
+The 12 factors:
+ 1. Codebase: one repo per app, tracked in version control, with many deploys (dev, staging, prod) from the same code.
+ 2. Dependencies: declare everything explicitly (e.g. go.mod) and never rely on tools already installed on the machine.
+ 3. Config: store config in the environment, not in code. Values like ports, database URLs, and API keys change between deploys, so they shouldn't be hard-coded.
+ 4. Backing services: treat databases, queues, and caches as attached resources, swappable through config.
+ 5. Build, release, run: keep these three stages strictly separate.
+ 6. Processes: run the app as stateless processes, and store any persistent state in a backing service.
+ 7. Port binding: export the service by binding to a port, not by relying on an external web server.
+ 8. Concurrency: scale out by adding more process instances.
+ 9. Disposability: start fast and shut down gracefully.
+10. Dev/prod parity: keep development, staging, and production as similar as possible.
+11. Logs: write logs as event streams to stdout, and let the platform collect them.
+12. Admin processes: run one-off tasks (migrations, scripts) in the same environment as the app.

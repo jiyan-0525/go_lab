@@ -79,13 +79,6 @@ The repository uses **Azure DevOps Pipelines** ([`azure-pipelines.yml`](./azure-
 └─────────────────────────┘      └─────────────────────────┘
 ```
 
-### Key DevOps Highlights:
-- **Intelligent Triggering**: Path-based triggers avoid redundant builds when updating exercises or documentation.
-- **Hermetic Multi-Stage Builds**: Compilation happens entirely inside the Docker build container (`golang:1.22-alpine`), ensuring consistent, reproducible builds across any runner environment without pre-compiled binaries in Git.
-- **Minimal Image Footprint**: Final runtime images stay small (e.g. ~19MB for htmx_demo); go_server uses a debian:stable-slim base.
-
----
-
 ## 📁 Modules Breakdown
 
 | Module | Purpose | Key Technologies | Docker Hub Image |
